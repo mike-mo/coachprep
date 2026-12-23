@@ -1,5 +1,7 @@
 # Coachprep
 
+> **Retired.** The site was taken offline in December 2026. This repository is kept as a read-only archive. You can still run the app locally; see [Run locally](#run-locally).
+
 A small browser-based study app for the eight ICF core competencies. Practice exact names, compare coaching choices or explain the competencies in your own words.
 
 ## Features
@@ -105,6 +107,8 @@ Open `http://127.0.0.1:8847/`. Use the local server so SVG masks and browser sto
 
 ## GitHub Pages
 
+GitHub Pages and the deployment workflow were disabled in December 2026. This section describes how the site was published while it was live.
+
 Pushes to any branch or tag and pull requests run read-only validation. They do not publish the site. Production deployment runs only when a stable GitHub Release is published with a unique tag in `vMAJOR.MINOR.PATCH` form, such as `v0.1.0`. Drafts, prereleases and tag pushes alone do not deploy. There is no manual deployment workflow.
 
 The deployment verifies that the release is still published and immutable, resolves its tag and checks out the exact event commit rather than the current branch tip. It validates that snapshot, then copies only the eight runtime files, sharing PNG, selected logo, favicon and coffee SVG into the Pages artifact. Workflow run names, summaries, asset checksums and the `github-pages` deployment history record which release and SHA were published. A release is live only after its Pages deployment succeeds.
@@ -184,7 +188,7 @@ The exam stores elapsed practice milliseconds and pauses when safely closed. Old
 
 Storage is specific to the browser profile and origin, not synced between devices. Clearing site data or using private browsing may remove saved work. Use fictional examples in rehearsal.
 
-The local and GitHub Pages versions use no analytics or external runtime scripts. On `https://smartify.space/coachprep/`, an intentional Cloudflare Web Analytics beacon provides basic page metrics, and a first-party collector accepts study-mode starts and completions. The aggregate extension also counts answered items, actual hint uses, passes, explicit partial-practice exits and whole seconds of foreground-active practice. Active time requires a visible, focused practice view within 60 seconds of a study interaction; introductions, historical review, completion views and lifecycle animation do not count. These are aggregate observations, not unique visitors, matched funnels or measured attention. Collector updates and app releases are separate; see [the schema and activation sequence](cloudflare/README.md#aggregate-activity-extension).
+The local and GitHub Pages versions use no analytics or external runtime scripts. On the former `https://smartify.space/coachprep/` deployment (offline since December 2026), an intentional Cloudflare Web Analytics beacon provides basic page metrics, and a first-party collector accepts study-mode starts and completions. The aggregate extension also counts answered items, actual hint uses, passes, explicit partial-practice exits and whole seconds of foreground-active practice. Active time requires a visible, focused practice view within 60 seconds of a study interaction; introductions, historical review, completion views and lifecycle animation do not count. These are aggregate observations, not unique visitors, matched funnels or measured attention. Collector updates and app releases are separate; see [the schema and activation sequence](cloudflare/README.md#aggregate-activity-extension).
 
 Custom events contain only schema version, finite event/mode values and bounded aggregate counters. They contain no visitor identifiers, cookies, IP addresses, referrers, query strings, answer text, scores, content IDs, competency details or draft text. Neither analytics service is required to study. Do Not Track, Global Privacy Control and the saved Sources & about opt-out disable usage statistics and discard pending activity deltas. The saved opt-out also stops new study events in other open tabs. If the beacon load has already started, the Sources message explains that a later reload stops page analytics too. See [Cloudflare deployment and analytics](cloudflare/README.md) for lifecycle definitions, delivery limitations and authenticated aggregate queries. There is no public analytics query endpoint, login or AI service. Opening the official source or optional coffee link visits an external site in a new tab.
 
