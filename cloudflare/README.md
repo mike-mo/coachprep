@@ -1,5 +1,7 @@
 # Custom-path routing
 
+These Cloudflare resources were deleted in December 2026. This document is kept for reference only.
+
 `worker.mjs` serves the GitHub Pages app at `https://smartify.space/coachprep/` and accepts bounded anonymous usage events. Deploy it as an ES-module Cloudflare Worker with the two bindings below, no secrets or package dependencies.
 
 ## Current deployment
